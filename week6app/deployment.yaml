@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: week6app
+  labels:
+    app: week6app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: week6app
+  template:
+    metadata:
+      labels:
+        app: week6app
+    spec:
+      containers:
+      - name: week6app
+        image: week6app:1.0  
+        ports:
+        - containerPort: 5000
